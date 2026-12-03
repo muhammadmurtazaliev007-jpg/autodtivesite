@@ -1,71 +1,163 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
   <title>Регистрация — Продай Авто Тут</title>
-  <link rel="stylesheet" href="/css/style.css">
+
+  <link
+    rel="stylesheet"
+    href="/css/style.css"
+  >
 </head>
 
 <body>
 
 <header class="header">
-  <a class="logo" href="/">ПРОДАЙ АВТО ТУТ</a>
+
+  <div class="container header-inner">
+
+    <a
+      class="logo"
+      href="/"
+    >
+      ПРОДАЙ АВТО ТУТ
+    </a>
+
+    <nav class="nav">
+
+      <a href="/catalog.html">
+        Автомобили
+      </a>
+
+      <a
+        class="btn btn-primary"
+        href="/create-listing.html"
+      >
+        + Продать авто
+      </a>
+
+      <span id="authNav">
+        <a href="/login.html">
+          Войти
+        </a>
+      </span>
+
+    </nav>
+
+  </div>
+
 </header>
+
 
 <main class="auth-page">
 
-  <form id="register" class="form-card" onsubmit="return false;">
+  <form
+    id="register"
+    class="form-card"
+  >
 
-    <h1>Регистрация</h1>
+    <h1>
+      Регистрация
+    </h1>
 
-    <input
-      name="name"
-      placeholder="Ваше имя"
-      required
-    >
-
-    <input
-      name="email"
-      type="email"
-      placeholder="Email"
-      required
-    >
-
-    <input
-      name="phone"
-      placeholder="Телефон (не публикуется)"
-    >
-
-    <input
-      name="password"
-      type="password"
-      placeholder="Пароль минимум 8 символов"
-      minlength="8"
-      required
-    >
 
     <label>
-      <input type="checkbox" required>
-      Я принимаю условия использования и политику конфиденциальности
+      <input
+        type="text"
+        name="name"
+        placeholder="Ваше имя"
+        autocomplete="name"
+        required
+      >
     </label>
 
-    <button class="btn btn-primary" type="submit">
+
+    <label>
+      <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        autocomplete="email"
+        required
+      >
+    </label>
+
+
+    <label>
+      <input
+        type="tel"
+        name="phone"
+        placeholder="Телефон (не публикуется)"
+        autocomplete="tel"
+      >
+    </label>
+
+
+    <label>
+      <input
+        type="password"
+        name="password"
+        placeholder="Пароль минимум 8 символов"
+        autocomplete="new-password"
+        minlength="8"
+        required
+      >
+    </label>
+
+
+    <label class="checkbox">
+
+      <input
+        type="checkbox"
+        required
+      >
+
+      <span>
+        Я принимаю условия использования
+        и политику конфиденциальности
+      </span>
+
+    </label>
+
+
+    <button
+      type="submit"
+      class="btn btn-primary"
+    >
       Создать аккаунт
     </button>
 
-    <p id="msg"></p>
 
-    <p>
+    <p
+      id="msg"
+      class="form-message"
+    ></p>
+
+
+    <p class="muted">
+
       Уже есть аккаунт?
-      <a href="/login.html">Войти</a>
+
+      <a href="/login.html">
+        Войти
+      </a>
+
     </p>
 
   </form>
 
 </main>
 
+
 <script src="/js/app.js"></script>
 
 </body>
+
 </html>
