@@ -1,175 +1,217 @@
+```html
 <!doctype html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
   <title>Продай Авто Тут — автомобили в России</title>
 
-  <link rel="stylesheet" href="./client/css/style.css">
+  <!-- CSS -->
+  <link rel="stylesheet" href="./css/style.css">
 </head>
 
 <body>
 
 <header class="header">
-  <a class="logo" href="./index.html">
+
+  <a class="logo" href="../index.html">
     ПРОДАЙ АВТО ТУТ
   </a>
 
   <nav>
-    <a href="./client/catalog.html">
+
+    <a href="./catalog.html">
       Автомобили
     </a>
 
-    <a href="./client/create-listing.html" class="btn btn-primary">
+    <a
+      href="./create-listing.html"
+      class="btn btn-primary"
+    >
       + Продать авто
     </a>
 
     <span id="authNav"></span>
+
   </nav>
+
 </header>
 
 
 <main>
 
-<section class="hero">
+  <!-- HERO -->
 
-  <div>
+  <section class="hero">
 
-    <p class="eyebrow">
-      Автомобили по всей России
-    </p>
+    <div>
 
-    <h1>
-      Найдите автомобиль.<br>
-      Или продайте свой.
-    </h1>
+      <p class="eyebrow">
+        Автомобили по всей России
+      </p>
 
-    <p class="hero-text">
-      Удобная площадка для покупки и продажи автомобилей.
-    </p>
+      <h1>
+        Найдите автомобиль.<br>
+        Или продайте свой.
+      </h1>
 
-  </div>
-
-
-  <form id="searchForm" class="search-box">
-
-    <input
-      name="q"
-      placeholder="Марка, модель или город"
-    >
-
-    <div class="grid-2">
-
-      <input
-        name="minPrice"
-        type="number"
-        placeholder="Цена от"
-      >
-
-      <input
-        name="maxPrice"
-        type="number"
-        placeholder="Цена до"
-      >
+      <p class="hero-text">
+        Удобная площадка для покупки и продажи автомобилей.
+      </p>
 
     </div>
 
 
-    <div class="grid-2">
+    <!-- SEARCH -->
+
+    <form
+      id="searchForm"
+      class="search-box"
+    >
 
       <input
-        name="minYear"
-        type="number"
-        placeholder="Год от"
+        name="q"
+        placeholder="Марка, модель или город"
       >
 
-      <input
-        name="maxYear"
-        type="number"
-        placeholder="Год до"
+
+      <div class="grid-2">
+
+        <input
+          name="minPrice"
+          type="number"
+          placeholder="Цена от"
+        >
+
+        <input
+          name="maxPrice"
+          type="number"
+          placeholder="Цена до"
+        >
+
+      </div>
+
+
+      <div class="grid-2">
+
+        <input
+          name="minYear"
+          type="number"
+          placeholder="Год от"
+        >
+
+        <input
+          name="maxYear"
+          type="number"
+          placeholder="Год до"
+        >
+
+      </div>
+
+
+      <button
+        class="btn btn-primary"
+        type="submit"
       >
+        Найти автомобиль
+      </button>
+
+    </form>
+
+  </section>
+
+
+  <!-- LATEST LISTINGS -->
+
+  <section class="section">
+
+    <div class="section-head">
+
+      <h2>
+        Последние объявления
+      </h2>
+
+      <a href="./catalog.html">
+        Смотреть все →
+      </a>
 
     </div>
 
 
-    <button
-      class="btn btn-primary"
-      type="submit"
-    >
-      Найти автомобиль
-    </button>
+    <div
+      id="latest"
+      class="cards"
+    ></div>
 
-  </form>
-
-</section>
-
-
-<section class="section">
-
-  <div class="section-head">
-
-    <h2>
-      Последние объявления
-    </h2>
-
-    <a href="./client/catalog.html">
-      Смотреть все →
-    </a>
-
-  </div>
-
-
-  <div
-    id="latest"
-    class="cards"
-  ></div>
-
-</section>
+  </section>
 
 </main>
 
 
-<script src="./client/js/app.js"></script>
+<!-- JavaScript -->
+
+<script src="./js/app.js"></script>
+
 
 <script>
 
   /*
-   * Загружаем объявления.
+   * Загрузка последних объявлений.
    *
-   * На данном этапе GitHub Pages
-   * не имеет backend API, поэтому
-   * обработчик может быть недоступен.
+   * На GitHub Pages backend пока отсутствует,
+   * поэтому API может быть недоступен.
    */
+
   if (typeof loadListings === "function") {
-    loadListings({}, "latest");
+
+    loadListings(
+      {},
+      "latest"
+    );
+
   }
 
 
   /*
-   * Поиск
+   * Поиск автомобилей
    */
-  const searchForm = document.getElementById("searchForm");
+
+  const searchForm =
+    document.getElementById("searchForm");
+
 
   if (searchForm) {
 
-    searchForm.addEventListener("submit", function(event) {
+    searchForm.addEventListener(
+      "submit",
+      function(event) {
 
-      event.preventDefault();
+        event.preventDefault();
 
-      const params = new URLSearchParams(
-        new FormData(searchForm)
-      );
+        const params =
+          new URLSearchParams(
+            new FormData(searchForm)
+          );
 
-      window.location.href =
-        "./client/catalog.html?" +
-        params.toString();
 
-    });
+        window.location.href =
+          "./catalog.html?" +
+          params.toString();
+
+      }
+    );
 
   }
 
 </script>
 
 </body>
+
 </html>
+```
