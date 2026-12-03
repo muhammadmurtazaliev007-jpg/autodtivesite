@@ -1,6 +1,71 @@
-<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Регистрация — Продай Авто Тут</title><link rel="stylesheet" href="/css/style.css"></head><body>
-<header class="header"><a class="logo" href="/">ПРОДАЙ АВТО ТУТ</a></header>
-<main class="auth-page"><form id="register" class="form-card"><h1>Регистрация</h1><input name="name" placeholder="Ваше имя" required><input name="email" type="email" placeholder="Email" required><input name="phone" placeholder="Телефон (не публикуется)" ><input name="password" type="password" placeholder="Пароль минимум 8 символов" required><label><input type="checkbox" required> Я принимаю условия использования и политику конфиденциальности</label><button class="btn btn-primary">Создать аккаунт</button><p id="msg"></p><p>Уже есть аккаунт? <a href="/login.html">Войти</a></p></form></main>
-<script src="/js/app.js"></script><script>
-document.getElementById("register").onsubmit=async e=>{e.preventDefault(); const r=await api("/api/register","POST",Object.fromEntries(new FormData(e.target))); if(r.ok) location.href="/profile.html"; else document.getElementById("msg").textContent=r.error||"Ошибка";};
-</script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Регистрация — Продай Авто Тут</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <a class="logo" href="/">ПРОДАЙ АВТО ТУТ</a>
+</header>
+
+<main class="auth-page">
+
+  <form id="register" class="form-card">
+
+    <h1>Регистрация</h1>
+
+    <input
+      name="name"
+      placeholder="Ваше имя"
+      required
+    >
+
+    <input
+      name="email"
+      type="email"
+      placeholder="Email"
+      required
+    >
+
+    <input
+      name="phone"
+      placeholder="Телефон (не публикуется)"
+    >
+
+    <input
+      name="password"
+      type="password"
+      placeholder="Пароль минимум 8 символов"
+      minlength="8"
+      required
+    >
+
+    <label>
+      <input type="checkbox" required>
+      Я принимаю условия использования и политику конфиденциальности
+    </label>
+
+    <button class="btn btn-primary" type="submit">
+      Создать аккаунт
+    </button>
+
+    <p id="msg"></p>
+
+    <p>
+      Уже есть аккаунт?
+      <a href="/login.html">Войти</a>
+    </p>
+
+  </form>
+
+</main>
+
+<script src="/js/app.js"></script>
+
+</body>
+</html>
