@@ -1,70 +1,104 @@
-async function api(url, method="GET", body=null){
+async function api(url, method = "GET", body = null) {
   const opts = {
     method,
     headers: {}
   };
 
-  if(body){
+  if (body) {
     opts.headers["Content-Type"] = "application/json";
     opts.body = JSON.stringify(body);
   }
 
-  const r = await fetch(url, opts);
-
   try {
-    return await r.json();
-  } catch {
+    const response = await fetch(url, opts);
+
+    let data;
+
+    try {
+      data = await response.json();
+    } catch {
+      data = {};
+    }
+
+    return data;
+  } catch (error) {
+    console.error("API error:", error);
+
     return {
-      error: "Ошибка сервера"
+      error: "Не удалось подключиться к серверу"
     };
   }
 }
 
-function esc(s){
-  return String(s ?? "").replace(
+
+function esc(value) {
+  return String(value ?? "").replace(
     /[&<>"']/g,
-    c => ({
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#039;"
-    }[c])
+    char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char])
   );
 }
 
-async function initNav(){
+
+/* =========================
+   НАВИГАЦИЯ
+========================= */
+
+async function initNav() {
   const el = document.getElementById("authNav");
 
-  if(!el) return;
+  if (!el) return;
 
   const r = await api("/api/me");
 
-  el.innerHTML = r.user
-    ? `<a href="/profile.html">${esc(r.user.name)}</a>`
-    : `<a href="/login.html">Войти</a>`;
+  if (r.user) {
+    el.innerHTML = `
+      <a href="/profile.html">
+        ${esc(r.user.name)}
+      </a>
+    `;
+  } else {
+    el.innerHTML = `
+      <a href="/login.html">Войти</a>
+    `;
+  }
 }
 
-async function loadListings(params={}, target="latest"){
+
+/* =========================
+   ОБЪЯВЛЕНИЯ
+========================= */
+
+async function loadListings(params = {}, target = "latest") {
   const q = new URLSearchParams();
 
-  for(const [k,v] of Object.entries(params)){
-    if(v) q.set(k,v);
+  for (const [key, value] of Object.entries(params)) {
+    if (value) {
+      q.set(key, value);
+    }
   }
 
-  const r = await api(
-    "/api/listings" + (q.toString() ? "?" + q : "")
-  );
+  const url =
+    "/api/listings" +
+    (q.toString() ? "?" + q.toString() : "");
+
+  const r = await api(url);
 
   renderCards(r.listings || [], target);
 }
 
-function renderCards(listings,target){
+
+function renderCards(listings, target) {
   const el = document.getElementById(target);
 
-  if(!el) return;
+  if (!el) return;
 
-  if(!listings.length){
+  if (!listings.length) {
     el.innerHTML = `
       <div class="form-card">
         <strong>Объявлений пока нет.</strong>
@@ -73,28 +107,34 @@ function renderCards(listings,target){
         </p>
       </div>
     `;
+
     return;
   }
 
   el.innerHTML = listings.map(x => `
     <article class="card">
+
       <a href="/car.html?id=${x.id}">
         ${
           x.image
-            ? `<img src="/uploads/${x.image}" alt="">`
+            ? `<img src="/uploads/${encodeURIComponent(x.image)}" alt="">`
             : `<div class="no-image">Нет фото</div>`
         }
       </a>
 
       <div class="card-body">
-        <h3>${esc(x.brand)} ${esc(x.model)}</h3>
+
+        <h3>
+          ${esc(x.brand)} ${esc(x.model)}
+        </h3>
 
         <div class="price">
           ${Number(x.price).toLocaleString("ru-RU")} ₽
         </div>
 
         <div class="muted">
-          ${x.year} • ${Number(x.mileage).toLocaleString("ru-RU")} км
+          ${esc(x.year)} •
+          ${Number(x.mileage).toLocaleString("ru-RU")} км
         </div>
 
         <div class="muted">
@@ -102,18 +142,18 @@ function renderCards(listings,target){
         </div>
 
         <p>
-          <a class="btn" href="/car.html?id=${x.id}">
+          <a
+            class="btn"
+            href="/car.html?id=${x.id}"
+          >
             Подробнее
           </a>
         </p>
+
       </div>
+
     </article>
   `).join("");
-}
-
-async function logout(){
-  await api("/api/logout","POST");
-  location.href="/";
 }
 
 
@@ -121,25 +161,28 @@ async function logout(){
    РЕГИСТРАЦИЯ
 ========================= */
 
-const registerForm = document.getElementById("register");
+function initRegister() {
+  const registerForm = document.getElementById("register");
 
-if(registerForm){
+  if (!registerForm) return;
 
-  registerForm.addEventListener("submit", async (e) => {
-
-    e.preventDefault();
+  registerForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
 
     const msg = document.getElementById("msg");
     const button = registerForm.querySelector("button");
 
-    msg.textContent = "";
-    msg.className = "";
+    if (msg) {
+      msg.textContent = "";
+      msg.className = "";
+    }
 
-    button.disabled = true;
-    button.textContent = "Создание аккаунта...";
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Создание аккаунта...";
+    }
 
     try {
-
       const formData = new FormData(registerForm);
 
       const data = {
@@ -155,34 +198,116 @@ if(registerForm){
         data
       );
 
-      if(result.ok){
-
-        msg.textContent = "Аккаунт создан. Перенаправление...";
-
-        setTimeout(() => {
-          window.location.href = "/profile.html";
-        }, 500);
-
+      if (result.ok) {
+        window.location.href = "/profile.html";
         return;
       }
 
-      msg.textContent =
-        result.error || "Не удалось создать аккаунт.";
+      if (msg) {
+        msg.textContent =
+          result.error || "Не удалось создать аккаунт";
 
-    } catch(error){
+        msg.className = "error";
+      }
 
-      console.error(error);
+    } catch (error) {
 
-      msg.textContent =
-        "Ошибка соединения с сервером.";
+      console.error("Registration error:", error);
 
+      if (msg) {
+        msg.textContent =
+          "Произошла ошибка. Попробуйте ещё раз.";
+
+        msg.className = "error";
+      }
+
+    } finally {
+
+      if (button) {
+        button.disabled = false;
+        button.textContent = "Создать аккаунт";
+      }
+    }
+  });
+}
+
+
+/* =========================
+   ВХОД
+========================= */
+
+function initLogin() {
+  const loginForm = document.getElementById("login");
+
+  if (!loginForm) return;
+
+  loginForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const msg = document.getElementById("msg");
+    const button = loginForm.querySelector("button");
+
+    if (msg) {
+      msg.textContent = "";
     }
 
-    button.disabled = false;
-    button.textContent = "Создать аккаунт";
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Вход...";
+    }
 
+    try {
+      const formData = new FormData(loginForm);
+
+      const data = {
+        email: formData.get("email"),
+        password: formData.get("password")
+      };
+
+      const result = await api(
+        "/api/login",
+        "POST",
+        data
+      );
+
+      if (result.ok) {
+        window.location.href = "/profile.html";
+        return;
+      }
+
+      if (msg) {
+        msg.textContent =
+          result.error || "Неверный email или пароль";
+      }
+
+    } catch (error) {
+
+      console.error("Login error:", error);
+
+      if (msg) {
+        msg.textContent =
+          "Произошла ошибка. Попробуйте ещё раз.";
+      }
+
+    } finally {
+
+      if (button) {
+        button.disabled = false;
+        button.textContent = "Войти";
+      }
+    }
   });
+}
 
+
+/* =========================
+   ВЫХОД
+========================= */
+
+async function logout() {
+  await api("/api/logout", "POST");
+
+  window.location.href = "/";
 }
 
 
@@ -190,4 +315,8 @@ if(registerForm){
    ЗАПУСК
 ========================= */
 
-initNav();
+document.addEventListener("DOMContentLoaded", () => {
+  initNav();
+  initRegister();
+  initLogin();
+});
