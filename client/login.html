@@ -1,6 +1,156 @@
-<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Вход — Продай Авто Тут</title><link rel="stylesheet" href="/css/style.css"></head><body>
-<header class="header"><a class="logo" href="/">ПРОДАЙ АВТО ТУТ</a></header>
-<main class="auth-page"><form id="login" class="form-card"><h1>Вход</h1><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Пароль" required><button class="btn btn-primary">Войти</button><p id="msg"></p><p>Нет аккаунта? <a href="/register.html">Зарегистрироваться</a></p></form></main>
-<script src="/js/app.js"></script><script>
-document.getElementById("login").onsubmit=async e=>{e.preventDefault(); const r=await api("/api/login","POST",Object.fromEntries(new FormData(e.target))); if(r.ok) location.href="/profile.html"; else document.getElementById("msg").textContent=r.error||"Ошибка";};
-</script></body></html>
+```html
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Вход — Продай Авто Тут</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <a class="logo" href="/">ПРОДАЙ АВТО ТУТ</a>
+</header>
+
+<main class="auth-page">
+
+  <form id="loginForm" class="form-card" method="post" action="/api/login">
+
+    <h1>Вход</h1>
+
+    <input
+      id="email"
+      name="email"
+      type="email"
+      placeholder="Email"
+      autocomplete="email"
+      required
+    >
+
+    <input
+      id="password"
+      name="password"
+      type="password"
+      placeholder="Пароль"
+      autocomplete="current-password"
+      required
+    >
+
+    <button
+      id="loginButton"
+      class="btn btn-primary"
+      type="submit"
+    >
+      Войти
+    </button>
+
+    <p id="msg" role="alert"></p>
+
+    <p>
+      Нет аккаунта?
+      <a href="/register.html">Зарегистрироваться</a>
+    </p>
+
+  </form>
+
+</main>
+
+<script>
+(function () {
+
+  const form = document.getElementById("loginForm");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const button = document.getElementById("loginButton");
+  const message = document.getElementById("msg");
+
+  form.addEventListener("submit", async function (event) {
+
+    /*
+      Очень важно:
+      полностью отменяем стандартную отправку HTML-формы.
+
+      Благодаря этому email и пароль НЕ попадут в URL.
+    */
+    event.preventDefault();
+
+    message.textContent = "";
+    message.removeAttribute("style");
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+      message.textContent = "Введите email и пароль.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Вход...";
+
+    try {
+
+      const response = await fetch("/api/login", {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+
+        credentials: "same-origin",
+
+        body: JSON.stringify({
+          email: email,
+          password: password
+        })
+      });
+
+      let result = {};
+
+      try {
+        result = await response.json();
+      } catch {
+        result = {};
+      }
+
+      if (!response.ok || !result.ok) {
+
+        message.textContent =
+          result.error || "Неверный email или пароль.";
+
+        button.disabled = false;
+        button.textContent = "Войти";
+
+        return;
+      }
+
+      /*
+        Сервер создаёт HttpOnly-сессию.
+        После успешного входа переходим в профиль.
+      */
+      window.location.replace("/profile.html");
+
+    } catch (error) {
+
+      console.error("Ошибка входа:", error);
+
+      message.textContent =
+        "Не удалось соединиться с сервером.";
+
+      button.disabled = false;
+      button.textContent = "Войти";
+    }
+
+  });
+
+})();
+</script>
+
+</body>
+</html>
+```
