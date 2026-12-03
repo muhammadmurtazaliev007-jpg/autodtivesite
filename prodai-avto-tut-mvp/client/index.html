@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Продай Авто Тут — автомобили в России</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="/">ПРОДАЙ АВТО ТУТ</a>
+  <nav>
+    <a href="/catalog.html">Автомобили</a>
+    <a href="/create-listing.html" class="btn btn-primary">+ Продать авто</a>
+    <span id="authNav"></span>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <p class="eyebrow">Автомобили по всей России</p>
+    <h1>Найдите автомобиль.<br>Или продайте свой.</h1>
+    <p class="hero-text">Удобная площадка для покупки и продажи автомобилей.</p>
+  </div>
+  <form id="searchForm" class="search-box">
+    <input name="q" placeholder="Марка, модель или город">
+    <div class="grid-2">
+      <input name="minPrice" type="number" placeholder="Цена от">
+      <input name="maxPrice" type="number" placeholder="Цена до">
+    </div>
+    <div class="grid-2">
+      <input name="minYear" type="number" placeholder="Год от">
+      <input name="maxYear" type="number" placeholder="Год до">
+    </div>
+    <button class="btn btn-primary" type="submit">Найти автомобиль</button>
+  </form>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Последние объявления</h2>
+    <a href="/catalog.html">Смотреть все →</a>
+  </div>
+  <div id="latest" class="cards"></div>
+</section>
+</main>
+
+<script src="/js/app.js"></script>
+<script>
+  loadListings({}, "latest");
+  document.getElementById("searchForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const p = new URLSearchParams(new FormData(e.target));
+    location.href = "/catalog.html?" + p.toString();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Продать автомобиль — Продай Авто Тут</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<header class="header"><a class="logo" href="/">ПРОДАЙ АВТО ТУТ</a><nav><a href="/catalog.html">Автомобили</a><a href="/profile.html">Мой кабинет</a></nav></header>
+<main class="container"><form id="listing" class="form-card wide"><h1>Продать автомобиль</h1>
+<div class="grid-2"><input name="brand" placeholder="Марка *" required><input name="model" placeholder="Модель *" required></div>
+<div class="grid-2"><input name="year" type="number" placeholder="Год *" required><input name="mileage" type="number" placeholder="Пробег, км *" required></div>
+<div class="grid-2"><input name="price" type="number" placeholder="Цена, ₽ *" required><input name="city" placeholder="Город *" required></div>
+<div class="grid-2"><select name="fuel" required><option value="">Топливо *</option><option>Бензин</option><option>Дизель</option><option>Гибрид</option><option>Электро</option><option>Газ</option></select><select name="transmission" required><option value="">КПП *</option><option>Механика</option><option>Автомат</option><option>Робот</option><option>Вариатор</option></select></div>
+<div class="grid-2"><select name="drive" required><option value="">Привод *</option><option>Передний</option><option>Задний</option><option>Полный</option></select><select name="body" required><option value="">Кузов *</option><option>Седан</option><option>Хэтчбек</option><option>Универсал</option><option>Кроссовер</option><option>Внедорожник</option><option>Купе</option><option>Минивэн</option><option>Пикап</option></select></div>
+<textarea name="description" rows="8" placeholder="Описание автомобиля *" required></textarea>
+<label>Фотографии (до 10, JPG/PNG/WebP, до 8 МБ каждая)<input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+<button class="btn btn-primary">Опубликовать объявление</button><p id="msg"></p>
+</form></main>
+<script src="/js/app.js"></script><script>
+document.getElementById("listing").onsubmit=async e=>{e.preventDefault();const me=await api("/api/me");if(!me.user){location.href="/login.html";return;}const fd=new FormData(e.target);const r=await fetch("/api/listings",{method:"POST",body:fd});const x=await r.json();if(r.ok)location.href="/profile.html";else document.getElementById("msg").textContent=x.error||"Ошибка";};
+</script></body></html>
