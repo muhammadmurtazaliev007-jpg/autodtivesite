@@ -1,0 +1,6 @@
+<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мой кабинет — Продай Авто Тут</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<header class="header"><a class="logo" href="/">ПРОДАЙ АВТО ТУТ</a><nav><a href="/catalog.html">Автомобили</a><a href="/create-listing.html" class="btn btn-primary">+ Продать авто</a><button class="btn" onclick="logout()">Выйти</button></nav></header>
+<main class="container"><div id="profile"></div><h2>Мои объявления</h2><div id="mine" class="cards"></div></main>
+<script src="/js/app.js"></script><script>
+(async()=>{const r=await api("/api/me"); if(!r.user){location.href="/login.html";return;} document.getElementById("profile").innerHTML=`<div class="profile-box"><h1>Здравствуйте, ${esc(r.user.name)}</h1><p>${esc(r.user.email)} ${r.user.phone ? "• телефон указан" : ""}</p></div>`; const x=await api("/api/my-listings"); renderCards(x.listings,"mine");})();
+</script></body></html>

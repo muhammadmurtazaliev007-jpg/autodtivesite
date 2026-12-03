@@ -1,0 +1,14 @@
+<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Автомобиль — Продай Авто Тут</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<header class="header"><a class="logo" href="/">ПРОДАЙ АВТО ТУТ</a><nav><a href="/catalog.html">Автомобили</a><span id="authNav"></span></nav></header>
+<main class="container"><div id="car"></div></main>
+<script src="/js/app.js"></script><script>
+(async()=>{const id=new URLSearchParams(location.search).get("id");const r=await api("/api/listings/"+id);if(!r.listing){document.getElementById("car").textContent="Объявление не найдено";return;}const x=r.listing;document.getElementById("car").innerHTML=`
+<div class="car-page"><div class="gallery">${x.images.length?x.images.map(i=>`<img src="${i}" alt="">`).join(""):"<div class='no-image'>Фото пока нет</div>"}</div>
+<div class="car-info"><p class="eyebrow">${esc(x.city)}</p><h1>${esc(x.brand)} ${esc(x.model)}</h1><div class="price">${Number(x.price).toLocaleString("ru-RU")} ₽</div>
+<div class="specs"><span>${x.year} год</span><span>${Number(x.mileage).toLocaleString("ru-RU")} км</span><span>${esc(x.fuel)}</span><span>${esc(x.transmission)}</span><span>${esc(x.drive)}</span><span>${esc(x.body)}</span></div>
+<p class="description">${esc(x.description)}</p><p>Продавец: <strong>${esc(x.seller_name)}</strong></p>
+<button class="btn btn-primary" onclick="fav(${x.id})">${x.favorite?"♥ В избранном":"♡ В избранное"}</button>
+<button class="btn" onclick="report(${x.id})">⚠ Пожаловаться</button></div></div>`;})();
+async function fav(id){const r=await api("/api/favorites/"+id,"POST"); if(!r.error) location.reload(); else alert("Для избранного войдите в аккаунт.");}
+async function report(id){const reason=prompt("Укажите причину жалобы:");if(!reason)return;const r=await api("/api/reports","POST",{listingId:id,reason});alert(r.ok?"Жалоба отправлена":"Нужно войти в аккаунт.");}
+</script></body></html>
